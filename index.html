@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Location Mapping</title>
+    <meta charset="utf-8" />
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+        #map {
+            height: 400px;
+            width: 90%;
+            margin: auto;
+        }
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 150px;
+        }
+        button {
+            padding: 8px 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Location Mapping using Latitude and Longitude</h2>
+
+    <input type="number" id="lat" placeholder="Enter Latitude">
+    <input type="number" id="lng" placeholder="Enter Longitude">
+    <br>
+    <button onclick="showLocation()">Show Location</button>
+
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script>
+        // Initial map position (India)
+        var map = L.map('map').setView([20.5937, 78.9629], 5);
+
+        // Map tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        // Marker
+        var marker = L.marker([20.5937, 78.9629]).addTo(map);
+
+        function showLocation() {
+            var latitude = document.getElementById("lat").value;
+            var longitude = document.getElementById("lng").value;
+
+            if (latitude === "" || longitude === "") {
+                alert("Please enter both latitude and longitude");
+                return;
+            }
+
+            map.setView([latitude, longitude], 13);
+            marker.setLatLng([latitude, longitude]);
+        }
+    </script>
+
+</body>
+</html>
+
